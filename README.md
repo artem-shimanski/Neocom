@@ -21,7 +21,7 @@ A companion app for [EVE Online](https://www.eveonline.com) for iPhone, iPad and
 
 ## Requirements
 
-- Xcode 27 (the packages use Swift tools 6.4)
+- Xcode 27.2+ (the project uses the JSON project format; the packages use Swift tools 6.4)
 - iOS / iPadOS 26.6+ (widgets 27.0+), Mac Catalyst
 
 ## Getting started
