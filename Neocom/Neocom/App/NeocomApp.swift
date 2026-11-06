@@ -28,7 +28,7 @@ struct NeocomApp: App {
         // Before UIKit reads its saved state, which happens right after this initializer.
         LegacySceneSessions.discardIfNeeded()
         // There is no degraded mode without storage; failing at launch is intended.
-        let configuration = ModelConfiguration(cloudKitDatabase: .automatic)
+        let configuration = ModelConfiguration(url: ModelStoreLocation.storeURL(), cloudKitDatabase: .automatic)
         let container = try! ModelContainer(for: TrainingPlanEntry.self, Fitting.self,
                                             configurations: configuration)
         modelContainer = container
