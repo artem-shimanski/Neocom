@@ -1,7 +1,7 @@
 //
 // SDESchema.swift
 // DogmaKit
-// SDE Version: 3632936, 2026-10-20T11:08:17Z
+// SDE Version: 3698585, 2026-11-13T11:06:47Z
 //
 
 import Foundation
@@ -215,7 +215,6 @@ struct BlueprintInfo: Identifiable, Codable {
     var _key: Int = 0
     var id: Int { _key }
     var activities: ActivitiesInfo
-    var blueprintTypeID: Int = 0
     var maxProductionLimit: Int = 0
 }
 
@@ -859,7 +858,7 @@ struct PlanetResourceInfo: Identifiable, Codable {
 
     var _key: Int = 0
     var id: Int { _key }
-    var power: Int? = nil
+    var power: Int = 0
     var reagent: ReagentInfo? = nil
     var workforce: Int? = nil
 }
