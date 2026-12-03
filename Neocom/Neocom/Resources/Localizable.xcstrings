@@ -35798,6 +35798,22 @@
         }
       }
     },
+    "There is no free slot left in this rack." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In dieser Slotreihe ist kein Slot mehr frei."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свободных слотов этого типа не осталось."
+          }
+        }
+      }
+    },
     "This module is no longer mutated." : {
       "localizations" : {
         "de" : {

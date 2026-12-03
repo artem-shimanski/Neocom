@@ -44,6 +44,9 @@ struct FitItemSheet: View {
     let onShowAmmoInfo: (ModuleID) -> Void
     let onApplyAmmoToAll: (FitSnapshot.Module) -> Void
     let onRemoveAmmo: (ModuleID) -> Void
+    /// "Duplicate": fits a copy of the module. The completion gets `nil` once the copy is fitted,
+    /// else the refusal's message.
+    var onDuplicate: (ModuleID, @escaping @MainActor (String?) -> Void) -> Void = { _, _ in }
     /// "Variations…" and "Info" name only the subject: the host builds the request or route.
     let onRequestVariations: (FitItemSubject) -> Void
     let onShowInfo: (FitItemSubject) -> Void
@@ -66,6 +69,10 @@ struct FitItemSheet: View {
     @State private var pendingCount: Int?
     /// Whether the target picker is open: a sheet over this sheet that closes itself on a pick.
     @State private var isPickingTarget = false
+    /// The copies "Duplicate" has fitted while this sheet is open.
+    @State private var duplicateCount = 0
+    /// A refused "Duplicate". Shown here: the editor's alert is covered by this sheet.
+    @State private var duplicateError: String?
 
     /// Tall enough that the actions are reachable without scrolling, short enough that the fit
     /// stays visible behind it; `.large` stays available for the longest digests.
@@ -83,6 +90,17 @@ struct FitItemSheet: View {
         }
         .presentationDetents(Self.detents)
         .sheet(isPresented: $isPickingTarget) { targetSheet }
+        .alert(
+            "Could Not Update Fit",
+            isPresented: Binding(get: { duplicateError != nil },
+                                 set: { if !$0 { duplicateError = nil } }),
+            presenting: duplicateError
+        ) { _ in
+            Button("OK", role: .cancel) {}
+        } message: { message in
+            Text(message)
+        }
+        .sensoryFeedback(.success, trigger: duplicateCount)
         // Keyed on the item's own facts, not the snapshot: every edit rebuilds the snapshot and the
         // digest is a trip into the engine. The key is the state, the charge, the type, a drone's
         // stack and a mutation's rolls; edits elsewhere in the fit that move these numbers are not
@@ -241,9 +259,24 @@ struct FitItemSheet: View {
             }
         }
         item.append(HUDAction("Info", systemImage: "info.circle") { onShowInfo(subject) })
+        // A subsystem and a tactical mode take a rack of their own kind, one each: no copy fits.
+        var copy: [HUDAction] = []
+        if module.slot != .subsystem, module.slot != .mode {
+            copy.append(HUDAction("Duplicate", systemImage: "plus.square.on.square",
+                                  badge: duplicateCount > 0 ? Text(verbatim: "+\(duplicateCount)") : nil) {
+                onDuplicate(module.id) { error in
+                    if let error {
+                        duplicateError = error
+                    } else {
+                        duplicateCount += 1
+                    }
+                }
+            })
+        }
         return [
             ammo,
             item,
+            copy,
             // Last and on its own: removal has no confirmation or undo, so it stays away from the
             // thumb.
             [HUDAction("Remove", systemImage: "trash", role: .destructive) { onRemove(subject) }],

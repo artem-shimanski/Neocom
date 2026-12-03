@@ -431,6 +431,7 @@ struct FittingEditorView: View {
                     onRemoveModule: { id in
                         model.perform(on: id.hull.pilot) { session in await session.remove(module: id) }
                     },
+                    onDuplicateModule: { id, completion in model.duplicate(id, completion: completion) },
                     onAddModule: { typeID in
                         model.perform(on: pilot) { session in try await session.add(module: typeID, to: pilot) }
                     },
@@ -725,6 +726,8 @@ private struct FittingEditorSections: View {
     /// Forwarded to each `FitModuleRow`, bound to that row's module id.
     let onSetState: (ModuleID, Entity.Module.State) -> Void
     let onRemoveModule: (ModuleID) -> Void
+    /// Fits a copy of the module; the completion gets `nil` on success, else the refusal's message.
+    let onDuplicateModule: (ModuleID, @escaping @MainActor (String?) -> Void) -> Void
     let onAddModule: (TypeID) -> Void
     let onSetCharge: (ModuleID, TypeID) -> Void
     let onApplyChargeToAll: (ModuleID, TypeID) -> Void
@@ -778,6 +781,7 @@ private struct FittingEditorSections: View {
         onRemoveMutation: @escaping (ModuleID) -> Void,
         onSetState: @escaping (ModuleID, Entity.Module.State) -> Void,
         onRemoveModule: @escaping (ModuleID) -> Void,
+        onDuplicateModule: @escaping (ModuleID, @escaping @MainActor (String?) -> Void) -> Void,
         onAddModule: @escaping (TypeID) -> Void,
         onSetCharge: @escaping (ModuleID, TypeID) -> Void,
         onApplyChargeToAll: @escaping (ModuleID, TypeID) -> Void,
@@ -811,6 +815,7 @@ private struct FittingEditorSections: View {
         self.onRemoveMutation = onRemoveMutation
         self.onSetState = onSetState
         self.onRemoveModule = onRemoveModule
+        self.onDuplicateModule = onDuplicateModule
         self.onAddModule = onAddModule
         self.onSetCharge = onSetCharge
         self.onApplyChargeToAll = onApplyChargeToAll
@@ -965,7 +970,7 @@ private struct FittingEditorSections: View {
     /// The sheet of one module, rig, subsystem or drone stack.
     ///
     /// Anything that leads elsewhere closes the sheet first and parks its destination in `followUp`.
-    /// "Remove Ammo" leaves the sheet open and the caption follows the change.
+    /// "Remove Ammo" and "Duplicate" leave the sheet open and the caption follows the change.
     private func itemSheet(for subject: FitItemSubject, names: [TypeID: String]) -> some View {
         FitItemSheet(
             subject: subject,
@@ -994,6 +999,7 @@ private struct FittingEditorSections: View {
                 itemSubject = nil
             },
             onRemoveAmmo: onRemoveCharge,
+            onDuplicate: onDuplicateModule,
             onRequestVariations: { subject in
                 guard shipContext != nil, let request = variationsRequest(for: subject) else { return }
                 close(after: .picker(request))

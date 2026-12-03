@@ -299,6 +299,70 @@ actor FitSession {
         }
     }
 
+    /// Fits a copy of the module into the first free socket of its rack and returns the copy's
+    /// id: the same type, mutaplasmid and rolls, charge, target and state. Other modules keep
+    /// their ids.
+    ///
+    /// The state is capped at the type's `maxAllowedState`; a charge the copy refuses is left
+    /// out, and the target is kept only for a projectable module. Unlike `add(module:to:)`, a
+    /// full rack is a refusal. Throws `FitSessionError.moduleNotFound`, `FitSessionError.rackFull`
+    /// or the engine's `DogmaError`; a refused copy leaves the fit unchanged.
+    func duplicate(module id: ModuleID) async throws -> ModuleID {
+        // Rack totals are calculated values, readable only through `evaluate`; commands are
+        // serialized, so nothing fills the rack before the edit below.
+        let capacity = await engine.evaluate({ stats -> SlotCapacity? in
+            guard Self.contains(id, in: stats) else { return nil }
+            let slot = stats[id].slot
+            return stats[id.hull].capacity(of: slot)
+        })
+        guard let capacity else { throw FitSessionError.moduleNotFound }
+        guard capacity.used < capacity.total else { throw FitSessionError.rackFull }
+
+        let ships = ships
+        let copyID = try await engine.edit { (fit) throws(DogmaError) -> ModuleID? in
+            guard Self.contains(id, in: fit) else { return nil }
+            let source = fit[id]
+            let typeID = source.typeID
+            let state = source.state
+            let chargeTypeID = source.charge?.typeID
+            let target = source.target
+            let mutaplasmidTypeID = source.mutaplasmidTypeID
+            let baseTypeID = source.baseTypeID
+            var rolls: [(AttributeID, Double)] = []
+            source.forEachRoll { rolls.append(($0.attributeID, $0.value)) }
+
+            let hull = fit[id.hull]
+            let modules = hull.modules
+            let copyID: ModuleID
+            if let mutaplasmidTypeID, let baseTypeID {
+                copyID = try modules.add(baseTypeID, mutaplasmid: mutaplasmidTypeID).id
+                do throws(DogmaError) {
+                    for (attributeID, value) in rolls {
+                        try fit[copyID].setRoll(value, for: attributeID)
+                    }
+                } catch {
+                    fit[copyID].remove()
+                    throw error
+                }
+            } else {
+                copyID = try modules.add(typeID).id
+            }
+
+            let copy = fit[copyID]
+            copy.state = min(state, copy.maxAllowedState)
+            if let chargeTypeID {
+                try? copy.setCharge(chargeTypeID)
+            }
+            if let target, target.pilot != id.hull.pilot, ships.contains(target.pilot),
+               Self.exists(target.pilot, in: fit), copy.isProjectable {
+                copy.target = target
+            }
+            return copyID
+        }
+        guard let copyID else { throw FitSessionError.moduleNotFound }
+        return copyID
+    }
+
     // MARK: - Tactical mode
 
     /// Replaces the hull's tactical mode. Only the mode entity changes; other modules keep
@@ -1039,5 +1103,22 @@ actor FitSession {
                                targeting: hull.targeting,
                                cargoCapacity: hull.cargoCapacity,
                                fuel: FitFuel(hull))
+    }
+}
+
+/// A command `FitSession` refuses itself, before or instead of the engine.
+nonisolated enum FitSessionError: LocalizedError {
+    /// The module is no longer in the fit.
+    case moduleNotFound
+    /// The module's rack has no free slot.
+    case rackFull
+
+    var errorDescription: String? {
+        switch self {
+        case .moduleNotFound:
+            String(localized: "This module is no longer in the fit.")
+        case .rackFull:
+            String(localized: "There is no free slot left in this rack.")
+        }
     }
 }

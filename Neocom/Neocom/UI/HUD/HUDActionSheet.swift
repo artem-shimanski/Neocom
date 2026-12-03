@@ -25,18 +25,22 @@ struct HUDAction {
     /// An SF Symbol drawn at the end of the row.
     var systemImage: String
     var role: Role = .normal
+    /// A short readout before the glyph, such as how many times the action has run.
+    var badge: Text?
     var action: () -> Void
 
-    init(title: Text, systemImage: String, role: Role = .normal, action: @escaping () -> Void) {
+    init(title: Text, systemImage: String, role: Role = .normal, badge: Text? = nil,
+         action: @escaping () -> Void) {
         self.title = title
         self.systemImage = systemImage
         self.role = role
+        self.badge = badge
         self.action = action
     }
 
-    init(_ title: LocalizedStringKey, systemImage: String, role: Role = .normal,
+    init(_ title: LocalizedStringKey, systemImage: String, role: Role = .normal, badge: Text? = nil,
          action: @escaping () -> Void) {
-        self.init(title: Text(title), systemImage: systemImage, role: role, action: action)
+        self.init(title: Text(title), systemImage: systemImage, role: role, badge: badge, action: action)
     }
 }
 

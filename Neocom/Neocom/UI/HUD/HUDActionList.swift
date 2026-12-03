@@ -25,6 +25,12 @@ private struct HUDActionRow: View {
                 action.title
                     .font(.hudSheetBody)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                if let badge = action.badge {
+                    badge
+                        .font(.hudReadout)
+                        .foregroundStyle(Color.hudInkMuted)
+                        .contentTransition(.numericText())
+                }
                 Image(systemName: action.systemImage)
                     .font(.system(size: 19))
                     .accessibilityHidden(true)

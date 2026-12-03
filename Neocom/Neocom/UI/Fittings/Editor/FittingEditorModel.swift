@@ -360,12 +360,27 @@ final class FittingEditorModel {
     /// before it threw, and `replace(_:with:)` removes the old module before adding the new one, so
     /// a refused `add` leaves the fit one module short. Keeping the last good snapshot would draw a
     /// module the engine no longer has; the reason goes to the alert instead.
-    func perform(on pilot: PilotID, _ command: @escaping @Sendable (FitSession) async throws -> Void) {
+    ///
+    /// With `completion`, the outcome goes to it instead: `nil` once the command succeeded, else the
+    /// refusal's message, which then is not put in `errorMessage`. Not called for a command that is
+    /// never queued.
+    func perform(on pilot: PilotID,
+                 completion: (@MainActor (String?) -> Void)? = nil,
+                 _ command: @escaping @Sendable (FitSession) async throws -> Void) {
         // The record is resolved now, not when the command runs: a `removeShip` made after this
         // call drops the ship from `ships` at once, while this command's edit still has to reach
         // the store.
         guard let fittingID = fittingID(of: pilot) else { return }
-        run(saving: (pilot: pilot, fittingID: fittingID), command)
+        run(saving: (pilot: pilot, fittingID: fittingID), completion: completion, command)
+    }
+
+    /// Fits a copy of the module next to it; see `FitSession.duplicate(module:)`. The outcome goes
+    /// to `completion` as in `perform(on:completion:_:)`: the item sheet the action comes from
+    /// covers the editor's alert and shows a refusal itself.
+    func duplicate(_ id: ModuleID, completion: @escaping @MainActor (String?) -> Void) {
+        perform(on: id.hull.pilot, completion: completion) { session in
+            _ = try await session.duplicate(module: id)
+        }
     }
 
     private func isInFleet(_ pilot: PilotID) -> Bool {
@@ -375,6 +390,7 @@ final class FittingEditorModel {
     /// The one place a command meets the store: `saving` is the ship it writes, or `nil` for a
     /// command that changes no document (a target). One command, at most one write.
     private func run(saving: (pilot: PilotID, fittingID: UUID)?,
+                     completion: (@MainActor (String?) -> Void)? = nil,
                      _ command: @escaping @Sendable (FitSession) async throws -> Void) {
         if saving != nil, session != nil {
             hasEdits = true
@@ -382,11 +398,17 @@ final class FittingEditorModel {
         enqueue { model, session in
             do {
                 try await command(session)
+                completion?(nil)
             } catch {
                 // `DogmaError` is the engine's own reason; `message(for:)` gives it English words.
                 // Raised before the re-read so the alert does not wait on a second trip into the
                 // engine.
-                model.errorMessage = Self.message(for: error)
+                let message = Self.message(for: error)
+                if let completion {
+                    completion(message)
+                } else {
+                    model.errorMessage = message
+                }
             }
             // The engine is the truth even when it refused: publish what it holds and save the
             // touched ship.
