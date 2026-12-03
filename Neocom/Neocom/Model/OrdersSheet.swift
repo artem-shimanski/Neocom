@@ -93,6 +93,12 @@ final class OrdersSheet {
         _ = await (open, history)
     }
 
+    /// Reloads the open orders only, ignoring their TTL.
+    func refreshOpen() async {
+        guard hasScope else { return }
+        await open.refresh()
+    }
+
     func refresh() async {
         guard hasScope else { return }
         async let open: Void = open.refresh()

@@ -5,7 +5,7 @@ import SwiftUI
 /// The swatch says how the series is drawn — a filled block for bars, a line or a dashed line for
 /// a curve, the `warn` hatch for a span that waits — so the chart and its key read alike. A
 /// caption can take a colour of its own when it is itself a statement (`NOT FULL BEFORE END` in
-/// `ok`); otherwise it is `ink-muted`.
+/// `ok`); otherwise it is `ink-muted`. Set `axis` to `.vertical` for a key beside a chart.
 struct HUDChartLegend: View {
     enum Swatch {
         case block(Color)
@@ -24,9 +24,13 @@ struct HUDChartLegend: View {
     }
 
     let items: [Item]
+    var axis: Axis = .horizontal
 
     var body: some View {
-        HStack(spacing: 14) {
+        let layout = axis == .horizontal
+            ? AnyLayout(HStackLayout(spacing: 14))
+            : AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+        layout {
             ForEach(items) { item in
                 HStack(spacing: 6) {
                     swatch(item.swatch)
@@ -93,6 +97,11 @@ struct HUDChartLegend: View {
                         .init(id: 0, swatch: .block(.hudAccent), text: Text(verbatim: "Running 36%")),
                         .init(id: 1, swatch: .hatch, text: Text(verbatim: "Waiting for input 64%")),
                     ])
+                    HUDChartLegend(items: [
+                        .init(id: 0, swatch: .block(.hudSeries(0)), text: Text(verbatim: "ISK 18%")),
+                        .init(id: 1, swatch: .block(.hudSeries(1)), text: Text(verbatim: "Assets 74%")),
+                        .init(id: 2, swatch: .hatch, text: Text(verbatim: "Orders —")),
+                    ], axis: .vertical)
                 }
                 .padding(HUDMetrics.gutter)
             }

@@ -23,7 +23,7 @@ extension AssetSection {
         }
     }
 
-    private static func categoryTitle(_ id: Int64) -> String? {
+    static func categoryTitle(_ id: Int64) -> String? {
         switch id {
         case 7: return String(localized: "Modules", comment: "Plural EVE category name, a section of assets.")
         case 32: return String(localized: "Subsystems", comment: "Plural EVE category name, a section of assets.")

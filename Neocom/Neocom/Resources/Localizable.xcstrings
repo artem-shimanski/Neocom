@@ -1,54 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Paste not allowed" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einfügen nicht erlaubt"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вставка запрещена"
-          }
-        }
-      }
-    },
-    "No fit in EFT or DNA format" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kein Fit im EFT- oder DNA-Format"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Нет оснастки в формате EFT или DNA"
-          }
-        }
-      }
-    },
-    "Paste from Clipboard" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aus Zwischenablage einfügen"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вставить из буфера обмена"
-          }
-        }
-      }
-    },
     "· %lld online" : {
       "localizations" : {
         "de" : {
@@ -1370,6 +1322,28 @@
         }
       }
     },
+    "%@ in %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ in %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ in %2$@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ за %2$@"
+          }
+        }
+      }
+    },
     "%@ ISK" : {
       "localizations" : {
         "de" : {
@@ -1813,28 +1787,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ с"
-          }
-        }
-      }
-    },
-    "%@ in %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ in %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ in %2$@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ за %2$@"
           }
         }
       }
@@ -3066,6 +3018,120 @@
         }
       }
     },
+    "%lld categories" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld category"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld categories"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Kategorie"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Kategorien"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld категория"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld категории"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld категорий"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld категории"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld categories · %lld types" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld categories · %2$lld types"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategorien: %1$lld · Typen: %2$lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Категорий: %1$lld · типов: %2$lld"
+          }
+        }
+      }
+    },
+    "%lld clones · %lld implants" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld clones · %2$lld implants"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klone: %1$lld · Implantate: %2$lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Клонов: %1$lld · имплантов: %2$lld"
+          }
+        }
+      }
+    },
     "%lld containers" : {
       "localizations" : {
         "de" : {
@@ -4247,6 +4313,22 @@
         }
       }
     },
+    "%lld item types have no average price and are not counted. Blueprint copies count as 0 ISK. Tap a category for its items." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Typen ohne Durchschnittspreis werden nicht gezählt. Blaupausenkopien zählen als 0 ISK. Tippe auf eine Kategorie für ihre Gegenstände."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Типов предметов без средней цены: %lld, они не учтены. Копии чертежей учтены как 0 ISK. Нажмите на категорию, чтобы увидеть её предметы."
+          }
+        }
+      }
+    },
     "%lld items" : {
       "localizations" : {
         "de" : {
@@ -5260,6 +5342,76 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld заявки"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld orders · at your price" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld order · at your price"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld orders · at your price"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Auftrag · zu deinem Preis"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Aufträge · zu deinem Preis"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld заявка · по вашей цене"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld заявки · по вашей цене"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld заявок · по вашей цене"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld заявки · по вашей цене"
                 }
               }
             }
@@ -7236,6 +7388,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Активные · %lld"
+          }
+        }
+      }
+    },
+    "Active Clone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiver Klon"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Активный клон"
           }
         }
       }
@@ -9676,6 +9844,22 @@
         }
       }
     },
+    "Blueprint copies count as 0 ISK. Tap a category for its items." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blaupausenkopien zählen als 0 ISK. Tippe auf eine Kategorie für ihre Gegenstände."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Копии чертежей учтены как 0 ISK. Нажмите на категорию, чтобы увидеть её предметы."
+          }
+        }
+      }
+    },
     "Blueprint from" : {
       "localizations" : {
         "de" : {
@@ -10272,6 +10456,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Заявка на покупку"
+          }
+        }
+      }
+    },
+    "Buy Order Escrow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treuhand der Kaufaufträge"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Залог по заявкам на покупку"
           }
         }
       }
@@ -19019,6 +19219,22 @@
         }
       }
     },
+    "Incomplete" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unvollständig"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неполно"
+          }
+        }
+      }
+    },
     "Incursion" : {
       "localizations" : {
         "de" : {
@@ -19373,6 +19589,7 @@
       }
     },
     "ISK" : {
+      "comment" : "Net worth part: the wallet balance.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -19928,6 +20145,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Установка джамп-клона"
+          }
+        }
+      }
+    },
+    "Jump Clones" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprungklone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Джамп-клоны"
           }
         }
       }
@@ -20884,6 +21117,22 @@
         }
       }
     },
+    "Loading" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird geladen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка"
+          }
+        }
+      }
+    },
     "Loading assets" : {
       "localizations" : {
         "de" : {
@@ -20896,6 +21145,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Загрузка имущества"
+          }
+        }
+      }
+    },
+    "Loading assets · page %lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lade Besitz · Seite %1$lld von %2$lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка имущества · страница %1$lld из %2$lld"
+          }
+        }
+      }
+    },
+    "Loading average market prices" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lade durchschnittliche Marktpreise"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка средних рыночных цен"
           }
         }
       }
@@ -23399,6 +23680,22 @@
         }
       }
     },
+    "Net Worth" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vermögen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Состояние"
+          }
+        }
+      }
+    },
     "Neural Remap" : {
       "localizations" : {
         "de" : {
@@ -24125,6 +24422,22 @@
         }
       }
     },
+    "No fit in EFT or DNA format" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Fit im EFT- oder DNA-Format"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет оснастки в формате EFT или DNA"
+          }
+        }
+      }
+    },
     "No Fits" : {
       "localizations" : {
         "de" : {
@@ -24521,6 +24834,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Нет пилота"
+          }
+        }
+      }
+    },
+    "No Priced Assets" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein bewerteter Besitz"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет оценённого имущества"
           }
         }
       }
@@ -25005,6 +25334,22 @@
         }
       }
     },
+    "Not included: corporation assets, the PLEX vault, items in contracts and in industry jobs. Assets and implants are valued at CCP's average market prices; sell orders at your own price." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht enthalten: Besitz der Corporation, der PLEX-Tresor, Gegenstände in Verträgen und Industrieaufträgen. Besitz und Implantate sind mit CCPs durchschnittlichen Marktpreisen bewertet, Verkaufsaufträge mit deinem eigenen Preis."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не учтены: имущество корпорации, хранилище PLEX, предметы в контрактах и в производственных работах. Имущество и импланты оценены по средним рыночным ценам CCP, заявки на продажу — по вашей цене."
+          }
+        }
+      }
+    },
     "Not sent" : {
       "localizations" : {
         "de" : {
@@ -25251,6 +25596,22 @@
         }
       }
     },
+    "Nothing Left" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts mehr da"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ничего не осталось"
+          }
+        }
+      }
+    },
     "Nothing made" : {
       "localizations" : {
         "de" : {
@@ -25295,6 +25656,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ничего не запланировано"
+          }
+        }
+      }
+    },
+    "Nothing this character owns has an average market price." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts im Besitz dieses Charakters hat einen durchschnittlichen Marktpreis."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У имущества этого персонажа нет средних рыночных цен."
           }
         }
       }
@@ -26247,6 +26624,7 @@
       }
     },
     "Orders" : {
+      "comment" : "Net worth part: open market orders.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -26395,6 +26773,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Прочее"
+          }
+        }
+      }
+    },
+    "Other · %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonstiges · %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прочее · %lld"
           }
         }
       }
@@ -26817,6 +27211,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Последняя неделя"
+          }
+        }
+      }
+    },
+    "Paste from Clipboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus Zwischenablage einfügen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставить из буфера обмена"
+          }
+        }
+      }
+    },
+    "Paste not allowed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einfügen nicht erlaubt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставка запрещена"
           }
         }
       }
@@ -28013,6 +28439,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Количество"
+          }
+        }
+      }
+    },
+    "Quantity × CCP's average market price, across every hangar, ship and container. Tap a type for its details." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menge × CCPs durchschnittlicher Marktpreis, über alle Hangars, Schiffe und Container. Tippe auf einen Typ für Details."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Количество × средняя рыночная цена CCP по всем ангарам, кораблям и контейнерам. Нажмите на тип, чтобы открыть его страницу."
           }
         }
       }
@@ -30237,6 +30679,22 @@
         }
       }
     },
+    "Sell Orders" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkaufsaufträge"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заявки на продажу"
+          }
+        }
+      }
+    },
     "Seller" : {
       "localizations" : {
         "de" : {
@@ -31108,6 +31566,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Войти"
+          }
+        }
+      }
+    },
+    "Sign in again to include this part" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich erneut an, um diesen Teil einzubeziehen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войдите снова, чтобы учесть эту часть"
+          }
+        }
+      }
+    },
+    "Sign in again to include your assets" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich erneut an, um deinen Besitz einzubeziehen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войдите снова, чтобы учесть ваше имущество"
+          }
+        }
+      }
+    },
+    "Sign in again to include your market orders" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich erneut an, um deine Marktaufträge einzubeziehen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войдите снова, чтобы учесть ваши рыночные заявки"
+          }
+        }
+      }
+    },
+    "Sign in again to include your wallet balance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich erneut an, um dein Guthaben einzubeziehen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войдите снова, чтобы учесть баланс кошелька"
           }
         }
       }
@@ -34700,6 +35222,22 @@
         }
       }
     },
+    "The wallet balance could not be loaded." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Guthaben konnte nicht geladen werden."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось загрузить баланс кошелька."
+          }
+        }
+      }
+    },
     "The wallet does not hold the fee. EVE takes it only when the mail goes out, so nothing has been charged." : {
       "localizations" : {
         "de" : {
@@ -34856,6 +35394,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Просят взамен"
+          }
+        }
+      }
+    },
+    "This category no longer holds anything with a price." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In dieser Kategorie ist nichts mit Preis mehr."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этой категории больше нет ничего с ценой."
           }
         }
       }
@@ -36570,6 +37124,22 @@
         }
       }
     },
+    "Types · %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typen · %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Типы · %lld"
+          }
+        }
+      }
+    },
     "Unallocated" : {
       "localizations" : {
         "de" : {
@@ -37232,6 +37802,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Стоимость и очки — данные zKillboard, а не оценка Neocom. %@ zKillboard публикует киллмейлы через пять минут после события и отдаёт не больше 100 страниц."
+          }
+        }
+      }
+    },
+    "Valuing assets" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besitz wird bewertet"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оценка имущества"
           }
         }
       }

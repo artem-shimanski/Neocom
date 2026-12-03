@@ -38,6 +38,8 @@ struct SectionDetailView: View {
                 PlanetaryColoniesView()
             case .assets:
                 AssetsView()
+            case .netWorth:
+                NetWorthView()
             case .mail:
                 MailView()
             case .killmails:

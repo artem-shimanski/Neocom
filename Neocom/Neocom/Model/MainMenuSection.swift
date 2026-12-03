@@ -8,6 +8,7 @@ enum MainMenuSection: String, CaseIterable, Identifiable, Hashable {
     case trainingQueue
     case certificates
     case assets
+    case netWorth
     case mail
     case killmails
     case marketOrders
@@ -38,6 +39,7 @@ enum MainMenuSection: String, CaseIterable, Identifiable, Hashable {
         case .certificates: "Certificates"
         case .planetaryInteraction: "Planetary Interaction"
         case .assets, .corporationAssets: "Assets"
+        case .netWorth: "Net Worth"
         case .mail: "Mail"
         case .killmails: "Killmails"
         case .marketOrders, .corporationOrders: "Market Orders"
@@ -61,6 +63,7 @@ enum MainMenuSection: String, CaseIterable, Identifiable, Hashable {
         case .certificates: "rosette"
         case .planetaryInteraction: "globe.europe.africa"
         case .assets, .corporationAssets: "shippingbox"
+        case .netWorth: "chart.pie"
         case .mail: "envelope"
         case .killmails: "scope"
         case .marketOrders, .corporationOrders: "tag"
@@ -83,6 +86,7 @@ enum MainMenuSection: String, CaseIterable, Identifiable, Hashable {
         case .certificates: .teal
         case .planetaryInteraction: .green
         case .assets, .corporationAssets: .brown
+        case .netWorth: .green
         case .mail: .gray
         case .killmails: .red
         case .marketOrders, .corporationOrders: .mint
@@ -100,7 +104,7 @@ enum MainMenuSection: String, CaseIterable, Identifiable, Hashable {
     /// Whether the section needs an authorized character.
     var requiresAccount: Bool {
         switch self {
-        case .characterSheet, .skills, .trainingQueue, .certificates, .planetaryInteraction, .assets, .mail: true
+        case .characterSheet, .skills, .trainingQueue, .certificates, .planetaryInteraction, .assets, .netWorth, .mail: true
         case .killmails: true
         case .marketOrders, .industry, .contracts, .wallet: true
         case .corporationAssets, .corporationOrders, .corporationIndustry, .corporationContracts, .corporationWallets: true
@@ -112,7 +116,7 @@ enum MainMenuSection: String, CaseIterable, Identifiable, Hashable {
     /// The tile group of the section; `nil` if it is not a tile.
     var group: Group? {
         switch self {
-        case .characterSheet, .skills, .trainingQueue, .certificates, .assets, .mail, .killmails: .character
+        case .characterSheet, .skills, .trainingQueue, .certificates, .assets, .netWorth, .mail, .killmails: .character
         case .marketOrders, .industry, .contracts, .wallet, .planetaryInteraction: .business
         case .corporationAssets, .corporationOrders, .corporationIndustry, .corporationContracts, .corporationWallets: .corporation
         case .database, .fittingTool: .tools
