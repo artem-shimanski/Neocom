@@ -1,7 +1,7 @@
 //
 // SDESchema.swift
 // DogmaKit
-// SDE Version: 3698585, 2026-11-13T11:06:47Z
+// SDE Version: 3798390, 2026-12-08T11:07:20Z
 //
 
 import Foundation
@@ -412,25 +412,25 @@ struct DogmaAttributeInfo: Identifiable, Codable {
     }
 
     struct TooltipDescriptionInfo: Codable {
-        var de: String = ""
+        var de: String? = nil
         var en: String = ""
-        var es: String = ""
-        var fr: String = ""
-        var ja: String = ""
-        var ko: String = ""
-        var ru: String = ""
-        var zh: String = ""
+        var es: String? = nil
+        var fr: String? = nil
+        var ja: String? = nil
+        var ko: String? = nil
+        var ru: String? = nil
+        var zh: String? = nil
     }
 
     struct TooltipTitleInfo: Codable {
-        var de: String = ""
+        var de: String? = nil
         var en: String = ""
-        var es: String = ""
-        var fr: String = ""
-        var ja: String = ""
-        var ko: String = ""
-        var ru: String = ""
-        var zh: String = ""
+        var es: String? = nil
+        var fr: String? = nil
+        var ja: String? = nil
+        var ko: String? = nil
+        var ru: String? = nil
+        var zh: String? = nil
     }
 
     var _key: Int = 0
@@ -1011,14 +1011,14 @@ struct TranslationLanguageInfo: Identifiable, Codable {
 struct TypeBonusInfo: Identifiable, Codable {
     struct MiscBonusesInfo: Codable {
         struct BonusTextInfo: Codable {
-            var de: String = ""
+            var de: String? = nil
             var en: String = ""
-            var es: String = ""
-            var fr: String = ""
-            var ja: String = ""
-            var ko: String = ""
-            var ru: String = ""
-            var zh: String = ""
+            var es: String? = nil
+            var fr: String? = nil
+            var ja: String? = nil
+            var ko: String? = nil
+            var ru: String? = nil
+            var zh: String? = nil
         }
 
         var bonus: Double? = nil

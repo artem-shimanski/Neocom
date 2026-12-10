@@ -1,5 +1,5 @@
 {
-  "originHash" : "1cb96ff53cf0d023740dfc05e04e6f33c44f760aaef6841b87ec988579bbd56e",
+  "originHash" : "2dedb161175c97b8116b839af77f34582fd66ec001b0997a441172253ad7c559",
   "pins" : [
     {
       "identity" : "bitfield",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/artem-shimanski/DogmaKit.git",
       "state" : {
-        "revision" : "c35f002d45964a7a306196e97335290004310ea0",
-        "version" : "0.4.4"
+        "revision" : "c1d82cb92bb9977d5d4900b5bc15b21e6a4a39dc",
+        "version" : "0.4.5"
       }
     },
     {
